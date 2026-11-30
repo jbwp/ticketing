@@ -1,0 +1,29 @@
+{
+  "name": "expiration",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon --legacy-watch --watch src --ext ts --exec tsx src/index.ts",
+    "build": "tsc",
+    "test": "jest --watchAll --no-cache"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@jarbotickets/common": "^1.0.13",
+    "bull": "^4.16.5",
+    "nodemon": "^3.1.14"
+  },
+  "devDependencies": {
+    "@types/bull": "^4.10.4",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.5",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

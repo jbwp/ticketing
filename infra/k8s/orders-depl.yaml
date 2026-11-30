@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orders
+  template:
+    metadata:
+      labels:
+        app: orders
+    spec:
+      initContainers:
+        - name: wait-for-mongo
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z orders-mongo-srv 27017; do
+                echo "waiting for orders mongo"
+                sleep 2
+              done
+      containers:
+        - name: orders
+          image: jarbocz/orders
+          # image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/auth
+          env:
+            - name: NATS_URL
+              value: nats://nats-srv:4222
+            - name: MONGO_URI
+              value: mongodb://orders-mongo-srv:27017/orders
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: jwt-secret
+                  key: JWT_KEY
+          readinessProbe:
+            tcpSocket:
+              port: 3000
+            periodSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-srv
+spec:
+  selector:
+    app: orders
+  ports:
+    - name: orders
+      protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP

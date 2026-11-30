@@ -1,0 +1,124 @@
+apiVersion: skaffold/v4beta14
+kind: Config
+manifests:
+  rawYaml:
+    - ./infra/k8s/*.yaml
+deploy:
+  kubectl: {}
+profiles:
+  - name: local
+    build:
+      local:
+        push: false
+      artifacts:
+        - image: jarbocz/auth
+          # image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/auth
+          context: ./auth
+          docker:
+            dockerfile: Dockerfile
+          sync:
+            manual:
+              - src: "src/**/*.ts"
+                dest: .
+        - image: jarbocz/tickets
+          # image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/tickets
+          context: ./tickets
+          docker:
+            dockerfile: Dockerfile
+          sync:
+            manual:
+              - src: "src/**/*.ts"
+                dest: .
+        - image: jarbocz/expiration
+          context: ./expiration
+          docker:
+            dockerfile: Dockerfile
+          sync:
+            manual:
+              - src: "src/**/*.ts"
+                dest: .
+        - image: jarbocz/payments
+          context: ./payments
+          docker:
+            dockerfile: Dockerfile
+          sync:
+            manual:
+              - src: "src/**/*.ts"
+                dest: .
+        - image: jarbocz/orders
+          # image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/orders
+          context: ./orders
+          docker:
+            dockerfile: Dockerfile
+          sync:
+            manual:
+              - src: "src/**/*.ts"
+                dest: .
+        - image: jarbocz/nats-stream
+          context: ./infra/nats
+          docker:
+            dockerfile: Dockerfile
+        - image: jarbocz/client
+          # image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/client
+          context: ./client
+          docker:
+            dockerfile: Dockerfile
+          sync:
+            manual:
+              - src: "next.config.ts"
+                dest: .
+              - src: "package.json"
+                dest: .
+              - src: "tsconfig.json"
+                dest: .
+              - src: "app/**/*.ts"
+                dest: .
+              - src: "app/**/*.tsx"
+                dest: .
+              - src: "app/**/*.css"
+                dest: .
+              - src: "components/**/*.ts"
+                dest: .
+              - src: "components/**/*.tsx"
+                dest: .
+              - src: "lib/**/*.ts"
+                dest: .
+              - src: "hooks/**/*.ts"
+                dest: .
+#  - name: gcloud
+#    build:
+#      googleCloudBuild:
+#        projectId: ticketing-dev-512612
+#      artifacts:
+#        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/auth
+#          context: ./auth
+#          docker:
+#            dockerfile: Dockerfile
+#          sync:
+#            manual:
+#              - src: "src/**/*.ts"
+#                dest: .
+#        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/client
+#          context: ./client
+#          docker:
+#            dockerfile: Dockerfile
+#          sync:
+#            manual:
+#              - src: "next.config.ts"
+#                dest: .
+#              - src: "package.json"
+#                dest: .
+#              - src: "tsconfig.json"
+#                dest: .
+#              - src: "app/**/*.ts"
+#                dest: .
+#              - src: "app/**/*.tsx"
+#                dest: .
+#              - src: "app/**/*.css"
+#                dest: .
+#              - src: "components/**/*.ts"
+#                dest: .
+#              - src: "components/**/*.tsx"
+#                dest: .
+#              - src: "lib/**/*.ts"
+#                dest: .

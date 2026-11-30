@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tickets-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tickets
+  template:
+    metadata:
+      labels:
+        app: tickets
+    spec:
+      initContainers:
+        - name: wait-for-mongo
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z tickets-mongo-srv 27017; do
+                echo "waiting for tickets mongo"
+                sleep 2
+              done
+      containers:
+        - name: tickets
+          image: jarbocz/tickets
+          # image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/auth
+          env:
+            - name: NATS_URL
+              value: nats://nats-srv:4222
+            - name: MONGO_URI
+              value: mongodb://tickets-mongo-srv:27017/tickets
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: jwt-secret
+                  key: JWT_KEY
+          readinessProbe:
+            tcpSocket:
+              port: 3000
+            periodSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tickets-srv
+spec:
+  selector:
+    app: tickets
+  ports:
+    - name: tickets
+      protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP

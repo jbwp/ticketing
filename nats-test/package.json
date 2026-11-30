@@ -1,0 +1,35 @@
+{
+  "name": "nats-test",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "stream": "tsx src/stream.ts",
+   "publish": "tsx src/publish.ts ",
+   "consumer": "tsx src/consumer.ts",
+   "consumer_2": "tsx src/consumer_2.ts",
+   "read": "tsx src/read.ts",
+   "listen": "tsx src/listen.ts",
+   "listen_2": "tsx src/listen_2.ts",
+   "listen_3": "tsx src/listen_3.ts",
+   "listen_4": "tsx src/listen_4.ts",
+   "listeners": "tsx src/listeners.ts",
+   "publisher": "tsx src/publisher.ts"
+  
+
+
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@nats-io/jetstream": "^3.4.0",
+    "@nats-io/transport-node": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

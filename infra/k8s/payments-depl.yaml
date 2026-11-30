@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payments
+  template:
+    metadata:
+      labels:
+        app: payments
+    spec:
+      initContainers:
+        - name: wait-for-mongo
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z payments-mongo-srv 27017; do
+                echo "waiting for payments mongo"
+                sleep 2
+              done
+      containers:
+        - name: payments
+          image: jarbocz/payments
+          env:
+            - name: NATS_URL
+              value: nats://nats-srv:4222
+            - name: MONGO_URI
+              value: mongodb://payments-mongo-srv:27017/payments
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: jwt-secret
+                  key: JWT_KEY
+            - name: STRIPE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: stripe-secret
+                  key: STRIPE_SECRET
+                  optional: true
+          readinessProbe:
+            tcpSocket:
+              port: 3000
+            periodSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payments-srv
+spec:
+  selector:
+    app: payments
+  ports:
+    - name: payments
+      protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP
