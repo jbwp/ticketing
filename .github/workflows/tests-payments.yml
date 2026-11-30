@@ -2,8 +2,8 @@ name: tests-payments
 
 on:
   pull_request:
-    branches:
-      - main
+    -paths:
+      - "payments/**"
 
 jobs:
   tests:
