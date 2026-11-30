@@ -2,8 +2,8 @@ name: tests-tickets
 
 on:
   pull_request:
-    branches:
-      - main
+    -paths:
+      - "tickets/**"
 
 jobs:
   tests:
