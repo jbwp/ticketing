@@ -8,6 +8,7 @@
     "build": "tsc",
     "start:prod": "node dist/index.js",
     "test": "jest --watchAll --no-cache",
+    "test:ci": "jest",
     "consumer": "tsx src/consumer.ts",
     "stream": "tsx src/stream.ts"
   },
