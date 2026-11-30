@@ -1,0 +1,17 @@
+name: tests-orders
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Install dependencies
+        run: cd orders && npm install
+      - name: Run tests
+        run: cd orders && npm run test:ci
