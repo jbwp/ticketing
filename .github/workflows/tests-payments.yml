@@ -14,4 +14,6 @@ jobs:
       - name: Install dependencies
         run: cd payments && npm install
       - name: Run tests
+        env:
+          STRIPE_SECRET: ${{ secrets.STRIPE_SECRET }}
         run: cd payments && npm run test:ci
