@@ -25,7 +25,8 @@ spec:
               done
       containers:
         - name: expiration
-          image: jarbocz/expiration
+          # image: jarbocz/expiration
+          image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/expiration
           env:
             - name: NATS_URL
               value: nats://nats-srv:4222
