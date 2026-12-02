@@ -25,7 +25,8 @@ spec:
               done
       containers:
         - name: payments
-          image: jarbocz/payments
+          # image: jarbocz/payments
+          image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/payments
           env:
             - name: NATS_URL
               value: nats://nats-srv:4222

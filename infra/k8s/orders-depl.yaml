@@ -25,8 +25,8 @@ spec:
               done
       containers:
         - name: orders
-          image: jarbocz/orders
-          # image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/auth
+          # image: jarbocz/orders
+          image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/orders
           env:
             - name: NATS_URL
               value: nats://nats-srv:4222
