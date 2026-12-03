@@ -4,8 +4,13 @@ metadata:
   name: ingress-srv # name of the ingress
   annotations:
     nginx.ingress.kubernetes.io/use-regex: "true"
+    cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
   ingressClassName: nginx
+  tls:
+    - hosts:
+        - microservices-test.xyz
+      secretName: microservices-test-tls
   rules:
     - host: microservices-test.xyz # host of the ingress
       http:
@@ -45,7 +50,7 @@ spec:
                 name: client-srv
                 port:
                   number: 3000
-    - host: nats.ticketing.dev
+    - host: nats.microservices-test.xyz
       http:
         paths:
           - path: /
