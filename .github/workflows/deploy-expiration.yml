@@ -1,0 +1,50 @@
+name: deploy-expiration
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "expiration/**"
+      - "k8s/services/expiration-depl.yaml"
+      - ".github/workflows/deploy-expiration.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ticketing-dev-512612
+
+      - name: Build and push image to Docker Hub
+        run: |
+          echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+          docker build \
+            -t jarbocz/expiration:${{ github.sha }} \
+            -t jarbocz/expiration:latest \
+            expiration
+          docker push jarbocz/expiration:${{ github.sha }}
+          docker push jarbocz/expiration:latest
+
+      - name: Get GKE credentials
+        uses: google-github-actions/get-gke-credentials@v2
+        with:
+          cluster_name: ticketing
+          location: europe-central2-a
+
+      - name: Deploy expiration to GKE
+        run: |
+          kubectl apply -f k8s/services/expiration-depl.yaml
+          kubectl set image deployment/expiration-depl \
+            expiration=jarbocz/expiration:${{ github.sha }}
+          kubectl rollout status deployment/expiration-depl

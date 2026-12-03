@@ -2,91 +2,18 @@ apiVersion: skaffold/v4beta14
 kind: Config
 manifests:
   rawYaml:
-    - ./infra/k8s/*.yaml
+    - ./k8s/infra/*.yaml
+    - ./k8s/infra-dev/*.yaml
+    - ./k8s/services/*.yaml
 deploy:
   kubectl: {}
 profiles:
-#  - name: local
-#    build:
-#      local:
-#        push: true
-#      artifacts:
-#        - image: jarbocz/auth
-#          context: ./auth
-#          docker:
-#            dockerfile: Dockerfile
-#          sync:
-#            manual:
-#              - src: "src/**/*.ts"
-#                dest: .
-#        - image: jarbocz/tickets
-#          context: ./tickets
-#          docker:
-#            dockerfile: Dockerfile
-#          sync:
-#            manual:
-#              - src: "src/**/*.ts"
-#                dest: .
-#        - image: jarbocz/expiration
-#          context: ./expiration
-#          docker:
-#            dockerfile: Dockerfile
-#          sync:
-#            manual:
-#              - src: "src/**/*.ts"
-#                dest: .
-#        - image: jarbocz/payments
-#          context: ./payments
-#          docker:
-#            dockerfile: Dockerfile
-#          sync:
-#            manual:
-#              - src: "src/**/*.ts"
-#                dest: .
-#        - image: jarbocz/orders
-#          context: ./orders
-#          docker:
-#            dockerfile: Dockerfile
-#          sync:
-#            manual:
-#              - src: "src/**/*.ts"
-#                dest: .
-#        - image: jarbocz/nats-stream
-#          context: ./infra/nats
-#          docker:
-#            dockerfile: Dockerfile
-#        - image: jarbocz/client
-#          context: ./client
-#          docker:
-#            dockerfile: Dockerfile
-#          sync:
-#            manual:
-#              - src: "next.config.ts"
-#                dest: .
-#              - src: "package.json"
-#                dest: .
-#              - src: "tsconfig.json"
-#                dest: .
-#              - src: "app/**/*.ts"
-#                dest: .
-#              - src: "app/**/*.tsx"
-#                dest: .
-#              - src: "app/**/*.css"
-#                dest: .
-#              - src: "components/**/*.ts"
-#                dest: .
-#              - src: "components/**/*.tsx"
-#                dest: .
-#              - src: "lib/**/*.ts"
-#                dest: .
-#              - src: "hooks/**/*.ts"
-#                dest: .
-  - name: gcloud
+  - name: local
     build:
-      googleCloudBuild:
-        projectId: ticketing-dev-512612
+      local:
+        push: true
       artifacts:
-        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/auth
+        - image: jarbocz/auth
           context: ./auth
           docker:
             dockerfile: Dockerfile
@@ -94,7 +21,7 @@ profiles:
             manual:
               - src: "src/**/*.ts"
                 dest: .
-        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/tickets
+        - image: jarbocz/tickets
           context: ./tickets
           docker:
             dockerfile: Dockerfile
@@ -102,7 +29,7 @@ profiles:
             manual:
               - src: "src/**/*.ts"
                 dest: .
-        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/expiration
+        - image: jarbocz/expiration
           context: ./expiration
           docker:
             dockerfile: Dockerfile
@@ -110,7 +37,7 @@ profiles:
             manual:
               - src: "src/**/*.ts"
                 dest: .
-        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/payments
+        - image: jarbocz/payments
           context: ./payments
           docker:
             dockerfile: Dockerfile
@@ -118,7 +45,7 @@ profiles:
             manual:
               - src: "src/**/*.ts"
                 dest: .
-        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/orders
+        - image: jarbocz/orders
           context: ./orders
           docker:
             dockerfile: Dockerfile
@@ -126,11 +53,11 @@ profiles:
             manual:
               - src: "src/**/*.ts"
                 dest: .
-        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/nats-stream
+        - image: jarbocz/nats-stream
           context: ./infra/nats
           docker:
             dockerfile: Dockerfile
-        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/client
+        - image: jarbocz/client
           context: ./client
           docker:
             dockerfile: Dockerfile
@@ -156,3 +83,78 @@ profiles:
                 dest: .
               - src: "hooks/**/*.ts"
                 dest: .
+#  - name: gcloud
+#    build:
+#      googleCloudBuild:
+#        projectId: ticketing-dev-512612
+#      artifacts:
+#        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/auth
+#          context: ./auth
+#          docker:
+#            dockerfile: Dockerfile
+#          sync:
+#            manual:
+#              - src: "src/**/*.ts"
+#                dest: .
+#        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/tickets
+#          context: ./tickets
+#          docker:
+#            dockerfile: Dockerfile
+#          sync:
+#            manual:
+#              - src: "src/**/*.ts"
+#                dest: .
+#        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/expiration
+#          context: ./expiration
+#          docker:
+#            dockerfile: Dockerfile
+#          sync:
+#            manual:
+#              - src: "src/**/*.ts"
+#                dest: .
+#        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/payments
+#          context: ./payments
+#          docker:
+#            dockerfile: Dockerfile
+#          sync:
+#            manual:
+#              - src: "src/**/*.ts"
+#                dest: .
+#        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/orders
+#          context: ./orders
+#          docker:
+#            dockerfile: Dockerfile
+#          sync:
+#            manual:
+#              - src: "src/**/*.ts"
+#                dest: .
+#        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/nats-stream
+#          context: ./infra/nats
+#          docker:
+#            dockerfile: Dockerfile
+#        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/client
+#          context: ./client
+#          docker:
+#            dockerfile: Dockerfile
+#          sync:
+#            manual:
+#              - src: "next.config.ts"
+#                dest: .
+#              - src: "package.json"
+#                dest: .
+#              - src: "tsconfig.json"
+#                dest: .
+#              - src: "app/**/*.ts"
+#                dest: .
+#              - src: "app/**/*.tsx"
+#                dest: .
+#              - src: "app/**/*.css"
+#                dest: .
+#              - src: "components/**/*.ts"
+#                dest: .
+#              - src: "components/**/*.tsx"
+#                dest: .
+#              - src: "lib/**/*.ts"
+#                dest: .
+#              - src: "hooks/**/*.ts"
+#                dest: .

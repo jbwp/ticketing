@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: orders-depl
+  name: auth-depl
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: orders
+      app: auth
   template:
     metadata:
       labels:
-        app: orders
+        app: auth
     spec:
       initContainers:
         - name: wait-for-mongo
@@ -19,19 +19,17 @@ spec:
             - sh
             - -c
             - |
-              until nc -z orders-mongo-srv 27017; do
-                echo "waiting for orders mongo"
+              until nc -z auth-mongo-srv 27017; do
+                echo "waiting for auth mongo"
                 sleep 2
               done
       containers:
-        - name: orders
-          # image: jarbocz/orders
-          image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/orders
+        - name: auth
+          image: jarbocz/auth
+          # image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/auth
           env:
-            - name: NATS_URL
-              value: nats://nats-srv:4222
             - name: MONGO_URI
-              value: mongodb://orders-mongo-srv:27017/orders
+              value: mongodb://auth-mongo-srv:27017/auth
             - name: JWT_KEY
               valueFrom:
                 secretKeyRef:
@@ -45,12 +43,12 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: orders-srv
+  name: auth-srv
 spec:
   selector:
-    app: orders
+    app: auth
   ports:
-    - name: orders
+    - name: auth
       protocol: TCP
       port: 3000
       targetPort: 3000

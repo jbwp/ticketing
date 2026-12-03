@@ -1,0 +1,50 @@
+name: deploy-client
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "client/**"
+      - "k8s/services/client-depl.yaml"
+      - ".github/workflows/deploy-client.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ticketing-dev-512612
+
+      - name: Build and push image to Docker Hub
+        run: |
+          echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+          docker build \
+            -t jarbocz/client:${{ github.sha }} \
+            -t jarbocz/client:latest \
+            client
+          docker push jarbocz/client:${{ github.sha }}
+          docker push jarbocz/client:latest
+
+      - name: Get GKE credentials
+        uses: google-github-actions/get-gke-credentials@v2
+        with:
+          cluster_name: ticketing
+          location: europe-central2-a
+
+      - name: Deploy client to GKE
+        run: |
+          kubectl apply -f k8s/services/client-depl.yaml
+          kubectl set image deployment/client-depl \
+            client=jarbocz/client:${{ github.sha }}
+          kubectl rollout status deployment/client-depl

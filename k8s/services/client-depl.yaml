@@ -14,8 +14,8 @@ spec:
     spec:
       containers:
         - name: client
-          # image: jarbocz/client
-          image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/client
+          image: jarbocz/client
+          # image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/client
 ---
 apiVersion: v1
 kind: Service

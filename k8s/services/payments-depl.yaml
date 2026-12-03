@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: auth-depl
+  name: payments-depl
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: auth
+      app: payments
   template:
     metadata:
       labels:
-        app: auth
+        app: payments
     spec:
       initContainers:
         - name: wait-for-mongo
@@ -19,22 +19,30 @@ spec:
             - sh
             - -c
             - |
-              until nc -z auth-mongo-srv 27017; do
-                echo "waiting for auth mongo"
+              until nc -z payments-mongo-srv 27017; do
+                echo "waiting for payments mongo"
                 sleep 2
               done
       containers:
-        - name: auth
-          # image: jarbocz/auth
-          image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/auth
+        - name: payments
+          image: jarbocz/payments
+          # image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/payments
           env:
+            - name: NATS_URL
+              value: nats://nats-srv:4222
             - name: MONGO_URI
-              value: mongodb://auth-mongo-srv:27017/auth
+              value: mongodb://payments-mongo-srv:27017/payments
             - name: JWT_KEY
               valueFrom:
                 secretKeyRef:
                   name: jwt-secret
                   key: JWT_KEY
+            - name: STRIPE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: stripe-secret
+                  key: STRIPE_SECRET
+                  optional: true
           readinessProbe:
             tcpSocket:
               port: 3000
@@ -43,12 +51,12 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: auth-srv
+  name: payments-srv
 spec:
   selector:
-    app: auth
+    app: payments
   ports:
-    - name: auth
+    - name: payments
       protocol: TCP
       port: 3000
       targetPort: 3000

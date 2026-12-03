@@ -21,8 +21,8 @@ spec:
               done
       containers:
         - name: nats-stream-setup
-          # image: jarbocz/nats-stream
-          image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/nats-stream
+          image: jarbocz/nats-stream
+          # image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/nats-stream
           env:
             - name: NATS_URL
               value: nats://nats-srv:4222
