@@ -60,7 +60,7 @@ profiles:
         - image: jarbocz/client
           context: ./client
           docker:
-            dockerfile: Dockerfile
+            dockerfile: Dockerfile.dev
           sync:
             manual:
               - src: "next.config.ts"
@@ -135,7 +135,7 @@ profiles:
 #        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/client
 #          context: ./client
 #          docker:
-#            dockerfile: Dockerfile
+#            dockerfile: Dockerfile.dev
 #          sync:
 #            manual:
 #              - src: "next.config.ts"
