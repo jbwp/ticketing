@@ -32,13 +32,6 @@ jobs:
           cluster_name: ticketing
           location: europe-central2-a
 
-      - name: Install cert-manager
-        run: |
-          kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.21.3/cert-manager.yaml
-          kubectl -n cert-manager rollout status deployment/cert-manager --timeout=180s
-          kubectl -n cert-manager rollout status deployment/cert-manager-cainjector --timeout=180s
-          kubectl -n cert-manager rollout status deployment/cert-manager-webhook --timeout=180s
-
       - name: Deploy infrastructure manifests
         run: |
           kubectl apply -f k8s/infra/nats-depl.yaml
@@ -47,5 +40,5 @@ jobs:
           kubectl apply -f k8s/infra/orders-mongo-depl.yaml
           kubectl apply -f k8s/infra/payments-mongo-depl.yaml
           kubectl apply -f k8s/infra/expiration-redis-depl.yaml
-          kubectl apply -f k8s/infra-prod/cluster-issuer.yaml
+          kubectl apply -f k8s/infra-prod/issuer.yaml
           kubectl apply -f k8s/infra-prod/ingress-srv.yaml
