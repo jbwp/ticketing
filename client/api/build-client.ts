@@ -3,15 +3,23 @@ import axios from "axios";
 export const buildClient = ({req}: {req: Request}) => {
   if (typeof window === "undefined") {
     console.log("server side");
-    // console.log("headers:", Object.fromEntries((req as unknown as Headers).entries()));
-
-
-  
+    const incoming = Object.fromEntries(
+      (req as unknown as Headers).entries(),
+    );
+    const proto = incoming["x-forwarded-proto"]?.split(",")[0]?.trim();
+    const host = (incoming["x-forwarded-host"] || incoming.host)
+      ?.split(",")[0]
+      ?.trim();
+    // The browser arrived over HTTPS. Call that host directly so Ingress does
+    // not answer with a redirect that drops the session cookie.
+    const baseURL =
+      proto === "https" && host
+        ? `https://${host}`
+        : "http://ingress-nginx-controller.ingress-nginx.svc.cluster.local";
 
     return axios.create({
-      baseURL: "http://ingress-nginx-controller.ingress-nginx.svc.cluster.local",
-      headers: Object.fromEntries((req as unknown as Headers).entries()),
-    
+      baseURL,
+      headers: incoming,
     });
   } else {
     console.log("client side");
