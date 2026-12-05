@@ -1,3 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: tickets-mongo-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -12,9 +23,18 @@ spec:
       labels:
         app: tickets-mongo
     spec:
+      securityContext:
+        fsGroup: 999
       containers:
         - name: tickets-mongo
           image: mongo:latest
+          volumeMounts:
+            - name: tickets-mongo-data
+              mountPath: /data/db
+      volumes:
+        - name: tickets-mongo-data
+          persistentVolumeClaim:
+            claimName: tickets-mongo-pvc
 ---
 apiVersion: v1
 kind: Service

@@ -16,7 +16,7 @@ profiles:
         - image: jarbocz/auth
           context: ./auth
           docker:
-            dockerfile: Dockerfile
+            dockerfile: Dockerfile.dev
           sync:
             manual:
               - src: "src/**/*.ts"
@@ -24,7 +24,7 @@ profiles:
         - image: jarbocz/tickets
           context: ./tickets
           docker:
-            dockerfile: Dockerfile
+            dockerfile: Dockerfile.dev
           sync:
             manual:
               - src: "src/**/*.ts"
@@ -32,7 +32,7 @@ profiles:
         - image: jarbocz/expiration
           context: ./expiration
           docker:
-            dockerfile: Dockerfile
+            dockerfile: Dockerfile.dev
           sync:
             manual:
               - src: "src/**/*.ts"
@@ -40,7 +40,7 @@ profiles:
         - image: jarbocz/payments
           context: ./payments
           docker:
-            dockerfile: Dockerfile
+            dockerfile: Dockerfile.dev
           sync:
             manual:
               - src: "src/**/*.ts"
@@ -48,7 +48,7 @@ profiles:
         - image: jarbocz/orders
           context: ./orders
           docker:
-            dockerfile: Dockerfile
+            dockerfile: Dockerfile.dev
           sync:
             manual:
               - src: "src/**/*.ts"
@@ -91,7 +91,7 @@ profiles:
 #        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/auth
 #          context: ./auth
 #          docker:
-#            dockerfile: Dockerfile
+#            dockerfile: Dockerfile.dev
 #          sync:
 #            manual:
 #              - src: "src/**/*.ts"
@@ -99,7 +99,7 @@ profiles:
 #        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/tickets
 #          context: ./tickets
 #          docker:
-#            dockerfile: Dockerfile
+#            dockerfile: Dockerfile.dev
 #          sync:
 #            manual:
 #              - src: "src/**/*.ts"
@@ -107,7 +107,7 @@ profiles:
 #        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/expiration
 #          context: ./expiration
 #          docker:
-#            dockerfile: Dockerfile
+#            dockerfile: Dockerfile.dev
 #          sync:
 #            manual:
 #              - src: "src/**/*.ts"
@@ -115,7 +115,7 @@ profiles:
 #        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/payments
 #          context: ./payments
 #          docker:
-#            dockerfile: Dockerfile
+#            dockerfile: Dockerfile.dev
 #          sync:
 #            manual:
 #              - src: "src/**/*.ts"
@@ -123,7 +123,7 @@ profiles:
 #        - image: europe-central2-docker.pkg.dev/ticketing-dev-512612/ticketing/orders
 #          context: ./orders
 #          docker:
-#            dockerfile: Dockerfile
+#            dockerfile: Dockerfile.dev
 #          sync:
 #            manual:
 #              - src: "src/**/*.ts"
