@@ -1,3 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: expiration-redis-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -12,11 +23,23 @@ spec:
       labels:
         app: expiration-redis
     spec:
+      securityContext:
+        fsGroup: 999
       containers:
         - name: expiration-redis
           image: redis:7-alpine
+          args:
+            - --appendonly
+            - "yes"
           ports:
             - containerPort: 6379
+          volumeMounts:
+            - name: expiration-redis-data
+              mountPath: /data
+      volumes:
+        - name: expiration-redis-data
+          persistentVolumeClaim:
+            claimName: expiration-redis-pvc
 ---
 apiVersion: v1
 kind: Service
